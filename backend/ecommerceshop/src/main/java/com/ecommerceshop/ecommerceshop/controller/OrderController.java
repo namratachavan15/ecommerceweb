@@ -34,29 +34,6 @@ public class OrderController {
         return new ResponseEntity<>(order, HttpStatus.CREATED);
     }
 
-//    @GetMapping("/user")
-//    public ResponseEntity<List<Order>> userOrderHistory(@RequestHeader("Authorization") String jwt) throws UserException {
-//        User user = userService.findUserProfileByJwt(jwt);
-//        System.out.println("User: " + user);
-//
-//        List<Order> orders = orderService.usersOrderHistory(user.getId());
-//
-//        // Print list of orders
-//        if (orders.isEmpty()) {
-//            System.out.println("No orders found for this user.");
-//        } else {
-//            System.out.println("Orders for user " + user.getFirstName() + ":");
-//            for (Order order : orders) {
-//                System.out.println("Order ID: " + order.getId() +
-//                        ", Status: " + order.getOrderStatus() +
-//                        ", Total: " + order.getTotalPrice() +
-//                        ", Date: " + order.getOrderDate());
-//            }
-//        }
-//
-//        return new ResponseEntity<>(orders, HttpStatus.OK);
-//    }
-//
 
     @GetMapping("/{Id}")
     public ResponseEntity<Order> findOrderById(@PathVariable Long Id,@RequestHeader("Authorization") String jwt) throws UserException, OrderException {
