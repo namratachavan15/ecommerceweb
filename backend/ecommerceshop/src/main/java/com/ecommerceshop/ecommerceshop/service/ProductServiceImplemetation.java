@@ -134,25 +134,6 @@ public class ProductServiceImplemetation implements ProductService{
     }
 
 
-
-
-
-
-//    @Override
-//    public String deleteProduct(Long productId) throws ProductException {
-//        Product product = findProductById(productId);
-//        if (product == null) {
-//            throw new ProductException("Product not found");
-//        }
-//
-//        product.setDeleted(true);
-//        productRepo.save(product); // Soft delete
-//        return "Product marked as deleted";
-//    }
-
-
-
-
     @Override
     public Product updateProduct(Long productId, Product req) throws ProductException {
         Product product = findProductById(productId);
