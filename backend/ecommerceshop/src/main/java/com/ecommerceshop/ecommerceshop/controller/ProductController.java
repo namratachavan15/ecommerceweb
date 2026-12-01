@@ -38,32 +38,9 @@ public class ProductController {
                 category, color, size, minPrice, maxPrice, minDiscount,
                 sort, stock, pageNumber, pageSize);
 
-        // ✅ Debug all returned product data
-    //    System.out.println("\n========= BACKEND PRODUCT DATA =========");
+      
         System.out.println("Total products fetched: " + res.getContent().size());
-//        for (Product p : res.getContent()) {
-//            System.out.println("----------------------------------------");
-//            System.out.println("ID: " + p.getId());
-//            System.out.println("Title: " + p.getTitle());
-//            System.out.println("Brand: " + p.getBrand());
-//            System.out.println("Color: " + p.getColor());
-//            System.out.println("Price: " + p.getPrice());
-//            System.out.println("Discounted Price: " + p.getDiscountedPrice());
-//            System.out.println("Discount %: " + p.getDiscountPercent());
-//            System.out.println("Quantity: " + p.getQuantity());
-//            System.out.println("Image URL: " + p.getImageUrl());
-//            System.out.println("Category: " + (p.getCategory() != null ? p.getCategory().getName() : "N/A"));
-//            System.out.println("Highlights: " + p.getHighlights());
-//
-//            // ✅ Print sizes
-//            System.out.println("Sizes:");
-//            for (Size s : p.getSizes()) {
-//                System.out.println("   - " + s.getName() + ": " + s.getQuantity());
-//            }
-//
-//            System.out.println("Created At: " + p.getCreatedAt());
-//        }
-//        System.out.println("========================================\n");
+
 
         return new ResponseEntity<>(res, HttpStatus.ACCEPTED);
     }
@@ -84,13 +61,7 @@ public class ProductController {
         return new ResponseEntity<>(product,HttpStatus.ACCEPTED);
     }
 
-//    @GetMapping("/products/search")
-//    public ResponseEntity <List<Product>> searchProductHandler(@RequestParam String q)
-//    {
-//        List<Product> products=productService.searchProduct(q);
-//        return new ResponseEntity<>(products,HttpStatus.OK);
-//
-//    }
+
 
     @GetMapping("/search/navbar")
     public ResponseEntity<List<Product>> searchProductsForNavbar(
